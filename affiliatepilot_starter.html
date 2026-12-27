@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4bdb">
+<title>AffiliatePilot AI</title>
+<style>
+:root{--purple:#5b4bdb;--ink:#1d2030;--muted:#70758a;--bg:#f5f6fb;--card:#fff;--line:#e7e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#5b4bdb,#8c63e8);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.tagline{opacity:.9;font-size:13px;margin-top:4px}
+.wrap{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-12px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 4px 14px #26234a08}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:18px}
+.card{margin-top:14px}.section-title{font-size:17px;font-weight:750;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:11px 0 6px}
+input,select,textarea{width:100%;border:1px solid #dfe1ec;border-radius:11px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--purple);color:#fff;width:100%;margin-top:12px}.secondary{background:#eeecff;color:var(--purple)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:120px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#f0edff;color:#5b4bdb;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(min-width:600px){.wrap{padding:22px}.stats{gap:14px}.stat{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ AffiliatePilot AI</div>
+  <div class="tagline">Your mobile-friendly affiliate content studio</div>
+  <div style="margin-top:18px"><span class="pill">STARTER VERSION</span></div>
+  <h1 style="font-size:25px;line-height:1.2;margin:12px 0 5px">Turn product links<br>into shareable content.</h1>
+  <div style="font-size:13px;opacity:.9">Create • Customize • Share</div>
+</header>
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><small>Products added</small><strong id="productCount">0</strong></div>
+    <div class="stat"><small>Content drafts</small><strong id="draftCount">0</strong></div>
+    <div class="stat"><small>Commissions</small><strong>₹0</strong></div>
+  </div>
+  <section class="card">
+    <h2 class="section-title">① Create a product post</h2>
+    <label for="product">Product name</label><input id="product" placeholder="e.g. Wireless Bluetooth earbuds">
+    <label for="category">Category</label>
+    <select id="category"><option>Tech & gadgets</option><option>Home & kitchen</option><option>Fashion & beauty</option><option>Fitness & lifestyle</option><option>Budget deals</option><option>Books & learning</option></select>
+    <label for="price">Price (optional)</label><input id="price" placeholder="e.g. ₹999">
+    <label for="link">Your affiliate link</label><input id="link" type="url" placeholder="https://your-affiliate-link...">
+    <label for="tone">Post style</label>
+    <select id="tone"><option>Helpful and friendly</option><option>Short and catchy</option><option>Deal-focused</option><option>Honest mini-review</option></select>
+    <button class="primary" onclick="generate()">✨ Generate promotional content</button>
+    <p class="note">This starter uses editable templates. Live AI product research and AI writing require a secure AI service connection in a later version.</p>
+  </section>
+  <section class="card">
+    <h2 class="section-title">② Your shareable draft</h2>
+    <textarea id="output" placeholder="Your generated post will appear here. Edit it before sharing."></textarea>
+    <div class="actions">
+      <button class="secondary" onclick="copyPost()">Copy text</button>
+      <button class="secondary" onclick="sharePost()">Share</button>
+      <button class="secondary" onclick="whatsapp()">WhatsApp</button>
+    </div>
+    <p class="note">Clearly disclose affiliate links, for example: “I may earn a commission if you buy through this link.” Check each platform's affiliate and promotional-content rules.</p>
+  </section>
+  <section class="card">
+    <h2 class="section-title">③ Build your audience</h2>
+    <p style="font-size:14px;line-height:1.55">Share your content with people who may genuinely find it useful. Focus on useful recommendations, honest product details, and consistent posts—not spam.</p>
+    <div class="actions">
+      <button class="secondary" onclick="shareApp()">Share AffiliatePilot</button>
+      <button class="secondary" onclick="saveDraft()">Save draft on this device</button>
+    </div>
+    <p class="note" id="status">Your drafts are kept in this page session unless you save or copy them. This prototype has no account system or cloud sync.</p>
+  </section>
+</main>
+<footer>AffiliatePilot AI • Starter prototype • No earnings guaranteed</footer>
+<script>
+let products=0,drafts=0;
+function generate(){
+ const p=document.getElementById('product').value.trim();
+ const c=document.getElementById('category').value;
+ const price=document.getElementById('price').value.trim();
+ const l=document.getElementById('link').value.trim();
+ const tone=document.getElementById('tone').value;
+ if(!p){alert('Please enter a product name first.');return}
+ let intro=tone==='Short and catchy'?'✨ Check this out!':tone==='Deal-focused'?'🛍️ Deal / find worth checking out:':tone==='Honest mini-review'?'Quick product spotlight:':'Found something useful to share:';
+ let post=`${intro}\n\n${p}${price?' — '+price:''}\n\nCategory: ${c}\n\nTake a look here: ${l||'[Add your affiliate link]'}\n\nI may earn a commission if you purchase through my affiliate link, at no extra cost to you.\n\n#ProductFinds #UsefulFinds`;
+ document.getElementById('output').value=post;
+ products++;drafts++;document.getElementById('productCount').textContent=products;document.getElementById('draftCount').textContent=drafts;
+}
+async function copyPost(){let t=document.getElementById('output').value;if(!t){alert('Generate a post first.');return}try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Copied! Paste your post wherever you want to share it.'}catch(e){document.getElementById('output').select();document.execCommand('copy');}}
+async function sharePost(){let t=document.getElementById('output').value;if(!t){alert('Generate a post first.');return}if(navigator.share){try{await navigator.share({title:'Product recommendation',text:t})}catch(e){}}else copyPost()}
+function whatsapp(){let t=document.getElementById('output').value;if(!t){alert('Generate a post first.');return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+async function shareApp(){let t='Try AffiliatePilot AI, a simple mobile affiliate content studio: '+location.href;if(navigator.share){try{await navigator.share({title:'AffiliatePilot AI',text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);alert('App link copied. Share it with others.')}catch(e){alert(t)}}}
+function saveDraft(){let data={product:document.getElementById('product').value,category:document.getElementById('category').value,price:document.getElementById('price').value,link:document.getElementById('link').value,output:document.getElementById('output').value};let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='affiliatepilot-draft.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('status').textContent='Draft file downloaded to your device.'}
+</script>
+</body>
+</html>
