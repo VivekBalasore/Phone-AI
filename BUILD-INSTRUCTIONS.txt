@@ -1,0 +1,23 @@
+AffiliatePilot AI Android wrapper project (starter)
+
+This project packages the included HTML starter inside a basic Android WebView app.
+It is an Android Studio project, not a compiled APK.
+
+To build an APK:
+1. Install Android Studio on a Windows, Mac, or Linux computer.
+2. Extract this ZIP.
+3. In Android Studio, choose Open and select the extracted AffiliatePilotAndroid folder.
+4. Allow Gradle sync and install Android SDK Platform 35 if prompted.
+5. Select Build > Build Bundle(s) / APK(s) > Build APK(s).
+6. The debug APK is usually at app/build/outputs/apk/debug/app-debug.apk.
+7. Transfer that APK to your Android phone, allow installing from that source if prompted, and install.
+
+To share the app, share the resulting APK. Recipients may need to allow installation
+from their browser/file manager. For wider public distribution, consider a signed release
+APK or publishing through Google Play.
+
+Notes:
+- The bundled app is a WebView wrapper around the HTML prototype.
+- It is not yet connected to a live AI API, product feed, affiliate network, login system,
+  cloud database, or real commission analytics.
+- Do not put secret AI API keys directly into the HTML or APK.
